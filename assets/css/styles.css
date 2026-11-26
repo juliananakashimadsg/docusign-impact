@@ -1,0 +1,1148 @@
+/* ============================================================
+   Docusign Impact — projeto acadêmico
+   Sistema visual: vermelho / laranja / amarelo / vinho
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  --red:#ff103f;
+  --orange:#ff8a00;
+  --yellow:#e2e400;
+  --wine:#800300;
+  /* rodapé: laranja a 30% sobre branco, como no arquivo */
+  --peach:#ffdcb2;
+
+  --ink:#000000;
+  --muted:#3d3d3d;
+  --line:#e8e8e8;
+  --white:#ffffff;
+
+  /* o gradiente do Figma tem apenas duas paradas, sem laranja no meio */
+  --grad: linear-gradient(90deg, var(--red) 0%, var(--yellow) 100%);
+
+  /* grade medida no arquivo do Figma (frame de 1280):
+     conteúdo 1010px (margens de 135), cabeçalho 1210, rodapé 1112 */
+  --maxw:1010px;
+  --maxw-wide:1210px;
+  --maxw-footer:1112px;
+  --gutter:40px;
+  --radius:15px;
+  --notch:46px;
+
+  /* escala de espaço — múltiplos de 4, usada em todo o site */
+  --s1:8px;    /* entre rótulo e conteúdo        */
+  --s2:14px;   /* entre título e texto do card   */
+  --s3:20px;   /* entre parágrafos               */
+  --s4:28px;   /* entre cards                    */
+  --s5:40px;   /* entre título e grupo de cards  */
+  --s6:56px;   /* entre colunas de um split      */
+  --s7:96px;   /* entre seções                   */
+
+  --card-pad:34px;
+
+  --t-fast:.18s ease;
+  --t-med:.28s ease;
+}
+
+/* ---------- 2. Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Mulish","Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* corpo: 20px com entrelinha de 24px, medidos no Figma */
+  font-size:20px;
+  line-height:1.2;
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+/* campos de formulário não herdam a fonte sozinhos: textarea cai em monoespaçada */
+input,textarea,select{font-family:inherit}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:4px}
+
+/* ---------- 3. Utilidades de layout ---------- */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:0}
+@media (max-width:1279px){.wrap,.wrap--wide,.wrap--footer{padding-inline:var(--gutter)}}
+.wrap--wide{max-width:var(--maxw-wide)}
+.wrap--footer{max-width:var(--maxw-footer)}
+.wrap--acoes{max-width:1044px}
+.section{padding-block:var(--s7)}
+.section--tight{padding-block:var(--s6)}
+/* espaços verticais medidos um a um no arquivo */
+.gap-82{margin-top:82px}
+.gap-84{margin-top:84px}
+.gap-79{margin-top:79px}
+.gap-96{margin-top:96px}
+.gap-54{margin-top:54px}
+.gap-30{margin-top:30px}
+.gap-38{margin-top:38px}
+.gap-69{margin-top:69px}
+.gap-35{margin-top:35px}
+.gap-20{margin-top:20px}
+.stack>*+*{margin-top:var(--s3)}
+/* nenhuma linha de texto passa de ~66 caracteres */
+.phase__card p,.phase__card li{max-width:66ch}
+.stack--tight>*+*{margin-top:var(--s2)}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ---------- 4. Tipografia ----------
+   Escala: 56 / 40 / 26 / 18 / 16 / 14 / 12.5 px na referência de 1280px.
+   Pesos: 400 nos títulos grandes (o traço fino da Mulish é o que dá o ar
+   da marca), 700 nos títulos de card, 800 só em rótulos e botões.        */
+
+.display{
+  /* 56px com entrelinha de 61px */
+  font-size:clamp(2.3rem,4.4vw,56px);
+  line-height:1.09;font-weight:400;letter-spacing:-.022em;
+  text-wrap:balance;
+}
+.h2{
+  /* 45px, medido nos títulos "Nossa Missão" e "A quem se destina" */
+  font-size:clamp(1.9rem,3.5vw,45px);
+  line-height:1.18;font-weight:400;letter-spacing:-.018em;
+  text-wrap:balance;
+}
+.h3{
+  font-size:clamp(1.4rem,2.5vw,32px);
+  line-height:1.125;font-weight:700;letter-spacing:-.012em;
+  text-wrap:balance;
+}
+.h4{font-size:1.125rem;line-height:1.35;font-weight:700;letter-spacing:-.008em}
+.lead{font-size:clamp(1rem,1.6vw,20px);line-height:1.2}
+/* texto de card: 16px com entrelinha de 20px */
+.small{font-size:16px;line-height:1.25}
+.xsmall{font-size:13px;line-height:1.45}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+
+/* largura de leitura: linha longa demais cansa, curta demais pica o texto */
+.measure{max-width:62ch}
+.w-hero-p{max-width:976px}
+.w-quem-p{max-width:480px}
+.measure--narrow{max-width:48ch}
+
+.t-red{color:var(--red)}
+.t-orange{color:var(--orange)}
+.t-wine{color:var(--wine)}
+
+/* ---------- 5. Aviso acadêmico ---------- */
+.disclaimer{
+  background:#1b1b1b;color:#fff;
+  font-size:.76rem;letter-spacing:.02em;
+  text-align:center;padding:7px 16px;
+}
+.disclaimer strong{font-weight:800}
+
+/* ---------- 6. Header ---------- */
+.utility{background:var(--wine);color:#fff}
+.utility .wrap{display:flex;align-items:center;justify-content:flex-end;gap:24px;height:28px}
+.utility a{font-size:12px;line-height:1;opacity:.95}
+.utility a:hover{opacity:1;text-decoration:underline}
+
+.masthead{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;align-items:center;gap:30px;height:90px}
+
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand__name{font-size:22px;line-height:1;font-weight:700;letter-spacing:-.02em}
+
+.mainnav{
+  display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);
+  flex:1 1 auto;min-width:0;overflow:hidden;
+}
+.mainnav a{flex-shrink:0}
+.mainnav a{
+  font-size:13px;line-height:1.2;font-weight:400;color:#130032;
+  display:flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.mainnav a:hover{color:var(--red)}
+.mainnav .caret{font-size:9px;opacity:.6}
+
+.actions{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);flex-shrink:0}
+.actions .link-cta{font-size:14px;line-height:1;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--red)}
+.actions .link-cta:hover{text-decoration:underline}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 13px;height:35px;border-radius:4px;
+  font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  transition:filter var(--t-fast),transform var(--t-fast);
+}
+.btn:hover{filter:brightness(.92)}
+.btn:active{transform:translateY(1px)}
+.btn--red{background:var(--red);color:#fff}
+.btn--orange{background:var(--orange);color:#fff}
+.btn--yellow{background:var(--yellow);color:var(--ink)}
+.btn--ghost{border:2px solid currentColor}
+.btn--lg{height:40px;padding:0 20px}
+
+.navtoggle{display:none;padding:8px;border-radius:6px}
+.navtoggle span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0}
+
+/* subnav da seção Impact */
+.subnav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:90px;z-index:40}
+.subnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:50px}
+.subnav__label{font-size:16px;line-height:1;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.subnav__links{display:flex;align-items:center;gap:30px;height:100%}
+.subnav__links a{
+  font-size:14px;line-height:1;display:flex;align-items:center;height:100%;
+  border-bottom:2px solid transparent;padding-top:2px;
+}
+.subnav__links a:hover{border-bottom-color:rgba(0,0,0,.2)}
+.subnav__links a[aria-current="page"]{color:var(--red);border-bottom-color:var(--red)}
+
+/* ---------- 7. Heros ---------- */
+.hero{
+  /* 459px de altura no Figma, com o bloco de texto centrado verticalmente */
+  min-height:var(--hero-h,459px);padding-block:72px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+}
+.hero--grad{background:var(--grad)}
+.hero--acoes{--hero-h:524px}
+.hero--red{background:var(--red)}
+.hero--orange{background:var(--orange)}
+.hero__inner{max-width:976px;margin-inline:auto}
+/* título com 647px de caixa, parágrafo com 976px — como no arquivo */
+.hero h1{max-width:700px;margin-inline:auto}
+.hero p{margin-top:30px;max-width:976px;margin-inline:auto}
+
+/* ---------- 8. Blocos de marcação de imagem ---------- */
+.ph{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:18px;
+  background:
+    repeating-linear-gradient(45deg,#f4f4f4 0 10px,#ededed 10px 20px);
+  border:2px dashed #b5b5b5;
+  border-radius:20px;
+  color:#4a4a4a;
+  font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  min-height:120px;
+}
+.ph--wide{aspect-ratio:16/7}
+.ph--hero{height:452px;max-width:996px;margin-inline:auto}
+.ph--missao{height:359px}
+.ph--4x3{aspect-ratio:4/3}
+.ph--1x1{aspect-ratio:1/1}
+.ph--circle{border-radius:999px}
+img.foto{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px}
+.brand__logo{width:230px;height:34px;object-fit:contain}
+.br-desktop{display:none}
+@media (min-width:1280px){.br-desktop{display:inline}}
+.ph--logo{width:56px;height:56px;min-height:0;font-size:.52rem;padding:4px;border-radius:10px}
+.ph--mark{width:34px;height:34px;min-height:0;font-size:0;padding:0;border-radius:8px}
+.ph--onlight{background:repeating-linear-gradient(45deg,rgba(255,255,255,.75) 0 10px,rgba(255,255,255,.55) 10px 20px);border-color:rgba(0,0,0,.35)}
+
+/* ---------- 9. Cards com canto chanfrado ---------- */
+.card{
+  position:relative;border-radius:var(--radius);padding:var(--card-pad);
+  overflow:hidden;
+}
+.card--red{background:var(--red)}
+.card--orange{background:var(--orange)}
+.card--yellow{background:var(--yellow)}
+.card--white{background:#fff}
+
+/* ---------- 9b. Card com canto chanfrado ----------
+   Recorte real do bloco (não um triângulo pintado por cima), com as duas
+   pontas do corte arredondadas em 15px, como no arquivo do Figma.
+   --chanfro = distância do vértice teórico até a borda. */
+.notch{--chanfro:123.5px;border-radius:0;clip-path:polygon(
+    0 15.0px,
+    0.734px 10.365px,
+    2.865px 6.183px,
+    6.183px 2.865px,
+    10.365px 0.734px,
+    15.0px 0,
+    calc(100% - var(--chanfro) - 6.213px) 0,
+    calc(100% - var(--chanfro) - 3.867px) 0.185px,
+    calc(100% - var(--chanfro) - 1.578px) 0.734px,
+    calc(100% - var(--chanfro) + 0.597px) 1.635px,
+    calc(100% - var(--chanfro) + 2.604px) 2.865px,
+    calc(100% - var(--chanfro) + 4.393px) 4.393px,
+    calc(100% - 4.393px) calc(var(--chanfro) - 4.393px),
+    calc(100% - 2.865px) calc(var(--chanfro) - 2.604px),
+    calc(100% - 1.635px) calc(var(--chanfro) - 0.597px),
+    calc(100% - 0.734px) calc(var(--chanfro) + 1.578px),
+    calc(100% - 0.185px) calc(var(--chanfro) + 3.867px),
+    100% calc(var(--chanfro) + 6.213px),
+    100% calc(100% - 15.0px),
+    calc(100% - 0.734px) calc(100% - 10.365px),
+    calc(100% - 2.865px) calc(100% - 6.183px),
+    calc(100% - 6.183px) calc(100% - 2.865px),
+    calc(100% - 10.365px) calc(100% - 0.734px),
+    calc(100% - 15.0px) 100%,
+    15.0px 100%,
+    10.365px calc(100% - 0.734px),
+    6.183px calc(100% - 2.865px),
+    2.865px calc(100% - 6.183px),
+    0.734px calc(100% - 10.365px),
+    0 calc(100% - 15.0px)
+  )}
+.notch--br{clip-path:polygon(
+    0 15.0px,
+    0.734px 10.365px,
+    2.865px 6.183px,
+    6.183px 2.865px,
+    10.365px 0.734px,
+    15.0px 0,
+    calc(100% - 15.0px) 0,
+    calc(100% - 10.365px) 0.734px,
+    calc(100% - 6.183px) 2.865px,
+    calc(100% - 2.865px) 6.183px,
+    calc(100% - 0.734px) 10.365px,
+    100% 15.0px,
+    calc(100% - 8.787px) calc(100% - var(--chanfro) - 15.0px),
+    calc(100% - 8.602px) calc(100% - var(--chanfro) - 12.653px),
+    calc(100% - 8.053px) calc(100% - var(--chanfro) - 10.365px),
+    calc(100% - 7.152px) calc(100% - var(--chanfro) - 8.19px),
+    calc(100% - 5.922px) calc(100% - var(--chanfro) - 6.183px),
+    calc(100% - 4.393px) calc(100% - var(--chanfro) - 4.393px),
+    calc(100% - var(--chanfro) - 4.393px) calc(100% - 4.393px),
+    calc(100% - var(--chanfro) - 6.183px) calc(100% - 5.922px),
+    calc(100% - var(--chanfro) - 8.19px) calc(100% - 7.152px),
+    calc(100% - var(--chanfro) - 10.365px) calc(100% - 8.053px),
+    calc(100% - var(--chanfro) - 12.653px) calc(100% - 8.602px),
+    calc(100% - var(--chanfro) - 15.0px) calc(100% - 8.787px),
+    15.0px 100%,
+    10.365px calc(100% - 0.734px),
+    6.183px calc(100% - 2.865px),
+    2.865px calc(100% - 6.183px),
+    0.734px calc(100% - 10.365px),
+    0 calc(100% - 15.0px)
+  )}
+
+.card__title{margin-bottom:var(--s2)}
+.card p+.h3,.card p+.card__title{margin-top:var(--s4)}
+.card .ph{margin-top:var(--s3)}
+.card .ph+.ph{margin-top:var(--s2)}
+
+/* ---------- 10. Card de estatística ---------- */
+.stat{display:flex;flex-direction:column;justify-content:center;gap:var(--s2);min-height:240px}
+.stat__number{font-size:clamp(4rem,13vw,170px);line-height:.82;font-weight:700;letter-spacing:-.04em}
+.stat__label{font-size:1rem;line-height:1.5;max-width:30ch}
+
+/* ---------- 11. Mosaico (página Ações) ---------- */
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start}
+.mcol{display:flex;flex-direction:column;gap:var(--s4)}
+.card--media{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:stretch}
+.card--media .ph{margin-top:0;min-height:100%}
+.card--media>div>.card__title{margin-bottom:12px}
+
+/* seção laranja com cards brancos chanfrados */
+.panel-orange{background:var(--orange);--notch-bg:var(--orange)}
+.carousel__slide--orange{--notch-bg:var(--orange)}
+.carousel__slide--yellow{--notch-bg:var(--yellow)}
+.carousel__slide--red{--notch-bg:var(--red)}
+.card--yellow,.card--red,.card--orange{--notch-bg:#fff}
+
+/* ---------- 12. Split (texto + imagem) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.split--narrow{gap:var(--s5)}
+/* mídia menor que o texto: usado quando a imagem ilustra, não divide o peso */
+.split--media{grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:start}
+/* Nossa Missão: imagem de 538 e texto de 342, com 130 entre eles */
+.split--missao{grid-template-columns:538fr 342fr;gap:130px;align-items:start}
+
+/* ---------- 13. Trio de cards ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:39px}
+/* 310x298 com o conteúdo centrado verticalmente e 35px de recuo lateral */
+.trio .card{
+  min-height:298px;padding:35px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.trio .card__title{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin-bottom:22px}
+.trio .card p{font-size:16px;line-height:1.25}
+
+/* ---------- 14. Acordeão de verticais ---------- */
+.verticals{border-top:1px solid var(--line)}
+.vertical{border-bottom:1px solid var(--line)}
+.vertical>summary{
+  display:grid;grid-template-columns:56px minmax(150px,230px) 1fr 24px;
+  align-items:center;gap:var(--s4);
+  padding:26px 8px;cursor:pointer;list-style:none;
+  transition:background var(--t-fast);
+}
+.vertical>summary::-webkit-details-marker{display:none}
+.vertical>summary:hover{background:#fafafa}
+.vertical__name{font-size:clamp(1.6rem,2.5vw,2rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.vertical__for{font-size:.86rem;line-height:1.45;color:var(--muted)}
+.vertical__chev{
+  width:14px;height:14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  transform:rotate(45deg);justify-self:end;margin-top:-6px;transition:transform var(--t-med);
+}
+.vertical[open] .vertical__chev{transform:rotate(-135deg);margin-top:2px}
+.vertical__body{padding:var(--s1) 8px var(--s7)}
+
+/* ---------- 15. Colagem de fotos ---------- */
+.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:84px;gap:var(--s2)}
+.collage .ph{min-height:0;height:100%;font-size:.62rem;padding:6px}
+.collage .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+.collage .ph:nth-child(4){grid-column:span 3;grid-row:span 2}
+
+/* ---------- 16. Carrossel das fases ---------- */
+.carousel{position:relative}
+.carousel__viewport{
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  border-radius:20px;
+  transition:height .45s cubic-bezier(.4,0,.2,1);
+}
+.carousel__viewport::-webkit-scrollbar{display:none}
+/* todos os painéis ficam com a altura do mais alto, em qualquer largura:
+   assim o carrossel não muda de tamanho ao trocar de fase */
+.carousel__track{display:flex;align-items:stretch}
+.carousel__slide{
+  flex:0 0 100%;min-width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:var(--s6) 72px calc(var(--s6) + 8px);
+}
+.carousel__slide>*{min-width:0}
+.carousel__slide--orange{background:var(--orange)}
+.carousel__slide--yellow{background:var(--yellow)}
+.carousel__slide--red{background:var(--red)}
+
+.carousel__btn{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:44px;height:44px;border-radius:999px;
+  background:rgba(255,255,255,.9);
+  display:grid;place-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  transition:background var(--t-fast),opacity var(--t-fast);
+}
+.carousel__btn:hover{background:#fff}
+.carousel__btn[disabled]{opacity:.25;cursor:default}
+.carousel__btn--prev{left:14px}
+.carousel__btn--next{right:14px}
+.carousel__btn i{
+  width:11px;height:11px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);
+  display:block;
+}
+.carousel__btn--next i{transform:rotate(45deg);margin-left:-3px}
+.carousel__btn--prev i{transform:rotate(-135deg);margin-right:-3px}
+
+.carousel__dots{display:flex;justify-content:center;gap:9px;margin-top:var(--s3)}
+.carousel__dots button{width:9px;height:9px;border-radius:999px;background:#d2d2d2;transition:background var(--t-fast),width var(--t-fast)}
+.carousel__dots button[aria-current="true"]{background:var(--red);width:26px}
+
+.phase__head{max-width:56ch;margin-bottom:var(--s5)}
+.phase__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start}
+.phase__col{display:flex;flex-direction:column;gap:var(--s3)}
+.phase__card{background:#fff;border-radius:var(--radius);padding:var(--card-pad)}
+.phase__card .h3{margin-bottom:var(--s2)}
+.phase__card ul{list-style:disc;padding-left:20px;display:grid;gap:10px;font-size:.875rem;line-height:1.6}
+.phase__card p+ul{margin-top:var(--s2)}
+.phase__card p{font-size:.875rem;line-height:1.6}
+.phase__note{border-radius:var(--radius);padding:22px 28px;font-size:.88rem;background:rgba(255,255,255,.26)}
+.phase__note p{margin-bottom:var(--s3)}
+.phase__tail{margin-top:34px;max-width:860px}
+
+/* ---------- 17. Formulário ---------- */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);max-width:620px}
+.formgrid .full{grid-column:1/-1}
+.field{
+  width:100%;padding:14px 16px;
+  border:1.5px solid var(--orange);border-radius:7px;
+  background:#fff;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.field::placeholder{color:#9a9a9a}
+.field:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(128,3,0,.12)}
+textarea.field{min-height:120px;resize:vertical;text-transform:none;letter-spacing:0;font-size:.92rem}
+.formnote{margin-top:var(--s4);max-width:620px;color:var(--muted)}
+
+/* ---------- 18. Rodapé ---------- */
+.footer{background:var(--peach);padding-block:88px 57px;margin-top:96px}
+main>section:last-child.gap-104+.footer,.gap-104{margin-top:104px}
+.footer__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:40px}
+@media (min-width:1180px){.footer__cols{grid-template-columns:repeat(5,160px);gap:40px 78px;justify-content:space-between}}
+.footer__group+.footer__group{margin-top:32px}
+.footer h4{font-size:13px;line-height:16px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:20px}
+.footer li{font-size:13px;line-height:18px}
+.footer li+li{margin-top:6px}
+.footer a{font-size:13px;line-height:18px;color:#1a1a1a;display:inline-block}
+.footer a:hover{text-decoration:underline;color:var(--wine)}
+.footer__base{
+  margin-top:48px;padding-top:20px;border-top:1px solid rgba(0,0,0,.14);
+  display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;
+}
+
+/* ---------- 19. Responsivo ---------- */
+@media (max-width:1279px){
+  :root{--gutter:28px;--s6:40px;--s7:72px;--card-pad:28px}
+  .mainnav{display:none}
+  .navtoggle{display:block;margin-left:auto;order:2}
+  .brand{order:1}
+  .actions{display:none}
+  .masthead .wrap{flex-wrap:wrap;gap:12px}
+  .masthead.is-open .actions{
+    display:flex;order:4;width:100%;flex-wrap:wrap;gap:14px;
+    padding-bottom:6px;
+  }
+  .masthead.is-open .actions .link-cta{font-size:.78rem}
+  .carousel__slide{padding:40px 40px 48px}
+}
+@media (max-width:860px){
+  :root{--s4:20px;--s5:32px;--s6:32px;--s7:56px}
+  .hero{padding-block:64px}
+  .utility .wrap{gap:16px;flex-wrap:wrap;justify-content:center}
+  .utility a{font-size:.7rem}
+  .split,.split--media{grid-template-columns:1fr;gap:var(--s4)}
+  .trio{grid-template-columns:1fr}
+  .trio .card{min-height:0}
+  .mosaic{grid-template-columns:1fr}
+  .card--media{grid-template-columns:1fr}
+  .phase__grid{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+
+  .subnav .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  .subnav__links{gap:20px}
+  .vertical>summary{grid-template-columns:44px 1fr 20px;gap:16px;padding:20px 4px}
+  .vertical__name{font-size:1.5rem}
+  .vertical__for{grid-column:2;grid-row:2;margin-top:-6px}
+  .ph--logo{width:44px;height:44px}
+  .collage{grid-template-columns:repeat(2,1fr);grid-auto-rows:80px}
+  .collage .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .collage .ph:nth-child(2),.collage .ph:nth-child(3){grid-row:span 2}
+  .collage .ph:nth-child(4){grid-column:span 2;grid-row:span 2}
+  .carousel__slide{padding:32px 24px 40px}
+  .carousel__btn{width:38px;height:38px}
+  .carousel__btn--prev{left:6px}
+  .carousel__btn--next{right:6px}
+  .card{padding:var(--card-pad)}
+}
+@media (max-width:560px){
+  :root{--gutter:14px;--notch:34px;--card-pad:22px;--s7:48px}
+
+  .stat{min-height:0}
+}
+
+/* menu mobile aberto */
+@media (max-width:1279px){
+  .masthead.is-open .mainnav{
+    display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+    width:100%;order:3;padding:18px 0 6px;border-top:1px solid var(--line);margin-top:4px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* impressão */
+@media print{
+  .subnav,.utility,.navtoggle,.carousel__btn,.carousel__dots{display:none}
+  .carousel__track{display:block}
+  .carousel__slide{min-width:0;page-break-inside:avoid}
+}
+
+
+/* ---------- 20. Aviso flutuante de protótipo ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;
+  transform:translate(-50%,14px);
+  max-width:min(92vw,460px);
+  background:#1b1b1b;color:#fff;
+  padding:14px 20px;border-radius:10px;
+  font-size:.85rem;line-height:1.45;text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  z-index:100;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 21. Cor do texto por superfície ---------- */
+/* Todo fundo colorido (vermelho, laranja, amarelo e o gradiente): texto branco.
+   Blocos brancos: corpo preto e título na cor do bloco onde ele está. */
+
+.hero--grad,
+.hero--servicos,
+.hero--red,
+.hero--orange,
+.card--red,
+.card--orange,
+.panel-orange,
+.carousel__slide--red,
+.carousel__slide--orange{color:#fff}
+
+/* fundo amarelo: texto preto (branco sobre #e2e400 dá 1,4:1) */
+.card--yellow,
+.carousel__slide--yellow{color:var(--ink)}
+
+/* blocos brancos voltam ao preto, mesmo dentro de seções coloridas */
+.card--white,
+.phase__card{color:var(--ink)}
+
+/* o painel do placeholder é claro, então o rótulo continua escuro */
+.ph,.ph--onlight{color:#4a4a4a}
+
+/* as notas das fases são caixas brancas; ver seção 23 */
+
+/* ---------- 22. Grade da página Ações ----------
+   Medidas do SVG: conteúdo 1044 (margens 118), duas colunas de 504 com 36
+   de intervalo, cards com raio 25 e imagens internas com raio 15. */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.duo--igual{align-items:stretch}
+.dcol{display:flex;flex-direction:column;gap:40px}
+.trio-col{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+
+.card--r25{border-radius:25px;padding:34px 50px 42px}
+.card--r25 .card__title{margin-bottom:26px}
+.card--r25 .ph,.card--r25 img.foto{border-radius:15px;margin-top:30px}
+
+/* imagem encostada na borda direita do card, ocupando toda a altura */
+.card--bleed{display:grid;grid-template-columns:1fr 237px;gap:0;padding:0 0 0 50px;overflow:hidden}
+.card--bleed>.card__body{padding:34px 30px 42px 0}
+.card--bleed .ph,.card--bleed img.foto{margin:0;height:100%;border-radius:0;min-height:100%}
+
+/* cards brancos chanfrados do painel laranja */
+.notch--grande{--chanfro:198px}
+
+
+.gap-100{margin-top:100px}
+.gap-66{margin-top:66px}
+.gap-83{margin-top:83px}
+.gap-119{margin-top:119px}
+.gap-104{margin-top:104px}
+.gap-61{margin-top:61px}
+.gap-40{margin-top:40px}
+.gap-25{margin-top:25px}
+
+@media (max-width:860px){
+  .duo,.trio-col{grid-template-columns:1fr}
+  .dcol{gap:20px}
+  .card--r25{padding:28px 28px 32px}
+  .card--bleed{grid-template-columns:1fr}
+  .card--bleed .ph,.card--bleed img.foto{height:220px;min-height:0}
+  .notch{--chanfro:96px}
+  .notch--grande{--chanfro:120px}
+  .gap-100{margin-top:64px}.gap-66{margin-top:44px}.gap-83{margin-top:56px}
+  .gap-119{margin-top:72px}.gap-104{margin-top:64px}.gap-61{margin-top:40px}
+}
+
+/* ---------- 23. Página Serviços ----------
+   Medidas dos SVGs: servico (1280x4976), dentro_de_paws (1280x2652)
+   e passo_a_passo (4 painéis de 1280x1069). */
+.wrap--servicos{max-width:1040px}
+.wrap--advogado{max-width:970px}
+.hero--advogado{--hero-h:344px}
+/* painel que sangra até as bordas mesmo dentro de um container */
+.fullbleed{margin-inline:calc(50% - 50vw);width:100vw}
+.wrap--lista{max-width:1092px}
+
+.hero--servicos{--hero-h:426px;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 100%)}
+.hero--servicos h1{max-width:1002px;margin-inline:auto}
+.hero--servicos p{margin-top:26px;max-width:980px}
+
+/* título com preenchimento em gradiente */
+.t-grad{
+  background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  width:fit-content;
+}
+
+/* bloco "para quem gera impacto": texto 350 + imagem 528x500 */
+.split--servicos{grid-template-columns:350fr 528fr;gap:162px;align-items:start}
+.card--foto{border-radius:29px;overflow:hidden}
+.card--foto{position:relative;height:500px}
+.card--foto img,.card--foto .ph{
+  width:100%;height:500px;object-fit:cover;border-radius:29px;margin:0;
+}
+.troca{position:relative;height:500px}
+/* a imagem que sai só some depois que a nova termina de entrar,
+   assim não aparece o fundo no meio da transição */
+.troca img{position:absolute;inset:0;opacity:0;transition:opacity 0s linear .45s}
+.troca img.is-on{opacity:1;z-index:1;transition:opacity .45s ease}
+@media (prefers-reduced-motion:reduce){.troca img{transition:none}}
+
+/* lista de verticais: linhas de 171 com passo de 227,5 */
+.verticals{border-top:1px solid var(--line)}
+.vertical{border-bottom:1px solid var(--line)}
+.vertical>summary{
+  display:grid;grid-template-columns:183px minmax(0,1fr) minmax(0,1fr) 24px;
+  align-items:center;gap:24px;
+  min-height:171px;padding:28px 0;cursor:pointer;list-style:none;
+}
+.vertical__logo{width:183px;height:145px;object-fit:contain}
+.vertical__name{font-size:clamp(2rem,3.4vw,48px);line-height:1;font-weight:400;letter-spacing:-.02em}
+.vertical__for{font-size:16px;line-height:1.3;color:var(--ink)}
+.vertical__body{padding:0 0 var(--s7)}
+
+/* conteúdo do PAWS */
+.split--paws{grid-template-columns:327fr 541fr;gap:172px;align-items:start}
+.foto--paws{width:100%;height:335px;object-fit:cover;border-radius:24px}
+
+.card--doacao{border-radius:25px;padding:49px 56px;overflow:hidden;min-height:842px;position:relative}
+.card--doacao .card__title{margin-bottom:24px}
+.colagem{
+  margin:25px -56px 0 -33px;
+  overflow-x:auto;overflow-y:hidden;
+  padding-bottom:18px;
+  scrollbar-width:none;
+}
+.colagem::-webkit-scrollbar{display:none}
+
+.colagem__inner{position:relative;width:1230px;height:530px}
+.colagem__inner>*{position:absolute;object-fit:cover;margin:0}
+
+/* painéis das fases: sangram até a borda, 1069 de altura */
+.carousel__slide{
+  flex:0 0 100%;min-width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:0;
+}
+.fase{padding:74px 0 86px;height:100%}
+.fase__wrap{width:100%;max-width:1040px;margin-inline:auto;padding-inline:0}
+.fase .h2{margin-bottom:26px}
+.fase__sub{max-width:480px}
+.fase__grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;
+  align-items:stretch;margin-top:62px;
+}
+.fase__grid>.phase__card{grid-row:1}
+.phase__card{
+  background:#fff;border-radius:15px;padding:44px 50px;
+  --chanfro:174px;
+}
+.phase__card .h3{margin-bottom:22px;max-width:260px}
+.phase__note{background:#fff;border-radius:10px;padding:30px 50px}
+/* bloco branco: título na cor do painel, corpo em preto */
+.phase__card,.phase__note{background:#fff;color:var(--ink)}
+.carousel__slide--orange .phase__card .h3{color:var(--orange)}
+/* a Fase 2 é amarela e não existe amarelo legível sobre branco:
+   nela o título do bloco fica preto */
+.carousel__slide--yellow .phase__card .h3{color:var(--ink)}
+.carousel__slide--red   .phase__card .h3{color:var(--red)}
+
+@media (max-width:1100px){
+  .fase__wrap{padding-inline:var(--gutter)}
+}
+@media (max-width:860px){
+  .split--servicos,.split--paws{grid-template-columns:1fr;gap:var(--s4)}
+  .card--foto,.card--foto .troca,.troca{height:320px}
+  .card--foto img,.card--foto .ph{height:320px}
+  /* o icone e a seta ocupam as duas linhas: assim a altura das linhas vem
+     do texto, e o nome e a frase ficam colados um no outro */
+  .vertical>summary{grid-template-columns:88px 1fr 20px;gap:2px 10px;min-height:0;padding:20px 0}
+  .vertical__logo{width:88px;height:70px;grid-row:1/3;align-self:center}
+  .vertical__name{align-self:end}
+  .vertical__chev{grid-row:1/3;align-self:center}
+  .vertical__for{grid-column:2;grid-row:2;align-self:start;margin-top:0}
+  .card--doacao{min-height:0;padding:28px}
+  /* a colagem guarda a distribuicao do desktop (1230x530) e rola para o lado.
+     A escala reduz o conjunto inteiro, entao nenhuma foto e recortada;
+     as margens negativas devolvem o espaco que a escala deixou sobrando. */
+  .colagem{margin:18px -22px 0;padding:0 22px;overflow-x:auto;overflow-y:hidden}
+  .colagem__inner{transform:scale(.56);transform-origin:0 0;
+                  margin-right:-541px;margin-bottom:-233px}
+  .fase{padding:40px 0 48px}
+  /* o conteudo do painel colorido respira mais que o resto da pagina */
+  .fase__wrap{padding-inline:22px}
+  /* mesma disposicao do desktop (dois blocos lado a lado, notas embaixo
+     na coluna de cada um), so que a faixa rola para o lado */
+  .fase__grid{
+    grid-template-columns:300px 300px;margin-top:24px;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:none;
+  }
+  .fase__grid::-webkit-scrollbar{display:none}
+  .fase__grid>.phase__card{grid-row:1;scroll-snap-align:start}
+  .phase__card{min-height:0;padding:28px;--chanfro:110px}
+  .phase__card .h3{max-width:calc(100% - var(--chanfro) + 18px)}
+  .phase__note{padding:22px 28px}
+}
+
+/* ============================================================
+   24. Versão mobile — estrutura espelhada no site oficial
+   (vale só até 860px; o desktop acima disso fica intacto)
+   ============================================================ */
+
+/* elementos que só existem no mobile */
+/* ============================================================
+   Barra das rolagens horizontais — padrão único do site
+   ============================================================ */
+.rolagem__barra{display:none;align-items:center;gap:16px;margin-top:20px}
+.rolagem__trilho{flex:1;height:2px;background:var(--line);position:relative}
+.rolagem__trilho span{
+  position:absolute;top:0;left:0;height:100%;background:var(--ink);min-width:24px;
+}
+.rolagem__setas{display:flex;gap:18px}
+.rolagem__setas button{color:var(--ink);padding:4px}
+.rolagem__setas button[disabled]{opacity:.3}
+.rolagem__setas i{
+  display:block;width:9px;height:9px;
+  border-top:2px solid currentColor;border-right:2px solid currentColor;
+}
+.rolagem__setas .ant i{transform:rotate(-135deg)}
+.rolagem__setas .prox i{transform:rotate(45deg)}
+/* sobre fundo colorido o traço e as setas ficam brancos */
+.rolagem__barra--clara .rolagem__trilho{background:rgba(255,255,255,.45)}
+.rolagem__barra--clara .rolagem__trilho span{background:#fff}
+.rolagem__barra--clara .rolagem__setas button{color:#fff}
+/* a colagem do PAWS também rola no desktop, então a barra dela nunca some */
+.rolagem__barra--sempre{display:flex}
+.rolagem__barra--colagem{margin:22px 56px 0 -33px}
+
+.subnav__sec,.subnav__toggle,.menumobile{display:none}
+
+@media (max-width:860px){
+
+  /* ---- as três barras ficam presas no topo, uma sob a outra ---- */
+  .utility{position:sticky;top:0;z-index:60}
+  .utility .wrap{justify-content:center;gap:0;height:26px}
+  .utility a{display:none}
+  .utility .utility__tel{display:block;font-size:13px}
+
+  .masthead{position:sticky;top:26px;z-index:50;border-bottom:0}
+  /* o menu vive dentro do cabeçalho, então o cabeçalho precisa subir
+     acima da barra de vendas para o painel cobrir a tela toda */
+  .masthead.is-open{z-index:80}
+  .masthead .wrap{height:46px;gap:10px;flex-wrap:nowrap}
+  .masthead .brand{order:2;margin-right:auto}
+  .brand__logo{width:138px;height:20px}
+  .navtoggle{order:1;margin:0;padding:6px 0}
+  .navtoggle span{width:18px;height:2px;margin:4px 0}
+
+  /* no mobile só o botão principal fica na barra */
+  .actions{display:flex;order:3;gap:0}
+  .actions .link-cta{display:none}
+  .actions .btn{height:26px;padding:0 9px;font-size:10px;letter-spacing:.02em}
+  .masthead.is-open .actions,
+  .masthead.is-open .mainnav{display:none}
+
+  .subnav{position:sticky;top:72px;z-index:40}
+  .subnav .wrap{flex-direction:row;align-items:center;justify-content:space-between;height:36px;gap:12px}
+  .subnav__label{display:none}
+  .subnav__sec{display:block;font-size:15px;font-weight:400;color:var(--ink)}
+
+  .subnav__toggle{
+    display:flex;align-items:center;gap:8px;
+    font-size:15px;color:var(--ink);padding:4px 0;
+  }
+  .subnav__toggle i{
+    width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+    transform:rotate(45deg);margin-top:-4px;transition:transform var(--t-fast);
+  }
+  .subnav__toggle[aria-expanded="true"] i{transform:rotate(-135deg);margin-top:2px}
+
+  /* lista de páginas que desce ao tocar no seletor */
+  .subnav__links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    height:auto;flex-direction:column;align-items:stretch;gap:0;background:#fff;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+    padding:4px var(--gutter) 10px;
+  }
+  .subnav.is-open .subnav__links{display:flex}
+  .subnav__links a{
+    height:auto;padding:16px 0 16px 14px;border-bottom:1px solid var(--line);
+    border-left:3px solid transparent;font-size:15px;
+  }
+  .subnav__links a:last-child{border-bottom:0}
+  .subnav__links a[aria-current="page"]{
+    color:var(--red);border-left-color:var(--red);border-bottom-color:var(--line);
+  }
+
+  /* ---- menu de tela cheia ---- */
+  .menumobile{
+    display:none;position:fixed;inset:0;z-index:70;
+    background:#fff;overflow-y:auto;
+    padding:0 var(--gutter) 40px;
+  }
+  .menumobile.is-open{display:block}
+  .menumobile__topo{
+    display:flex;justify-content:flex-end;align-items:center;gap:6px;
+    padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  .menumobile__busca,.menumobile__fechar{color:var(--ink);padding:4px;line-height:0}
+  .menumobile__topo svg{width:17px;height:17px}
+
+  .menumobile__nav{display:flex;flex-direction:column;padding-top:12px}
+  .menumobile__nav a{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;font-size:18px;
+  }
+  .menumobile__nav .caret{font-size:12px;opacity:.6}
+
+  .menumobile__sec{
+    display:flex;flex-direction:column;
+    margin-top:18px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .menumobile__sec a{padding:13px 0;font-size:15px}
+
+  .menumobile__botoes{display:grid;gap:12px;margin-top:28px}
+  .menumobile__botoes .btn{width:100%;color:var(--red)}
+
+  body.sem-rolagem{overflow:hidden}
+
+  /* ---- cards em carrossel horizontal, como no site oficial ---- */
+  /* o carrossel começa e termina no mesmo respiro do resto da página */
+  .rolagem{
+    display:flex;gap:14px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .rolagem::-webkit-scrollbar{display:none}
+  .rolagem>*{flex:0 0 86%;min-width:0;scroll-snap-align:start}
+
+  .rolagem__barra{display:flex}
+
+  .fase .rolagem__barra{margin-top:18px}
+
+  /* botão de envio ocupa a largura toda */
+  .formgrid .btn{width:100%;height:48px}
+}
+
+/* telas estreitas: logo e botão menores para o cabeçalho caber */
+@media (max-width:420px){
+  .masthead .wrap{gap:10px}
+  .brand__logo{width:140px;height:21px}
+  .actions .btn{padding:0 12px;font-size:12px;letter-spacing:.02em}
+  .subnav__sec,.subnav__toggle{font-size:14px}
+}
+
+/* ---------- 25. Escala tipográfica do mobile ----------
+   Mantém a mesma ordem e hierarquia do desktop (corpo < texto de card <
+   título de card < título de seção < hero), só comprimida: no desktop a
+   razão entre o hero e o corpo é 2,8; aqui é 2,2, porque numa tela de
+   390px um salto de 2,8 estouraria as linhas. Vale só até 860px. */
+@media (max-width:860px){
+  body{font-size:13px;line-height:1.55}
+
+  .display{font-size:29px;line-height:1.18;letter-spacing:-.015em}   /* 2,2 x corpo */
+  .h2{font-size:24px;line-height:1.22;letter-spacing:-.012em}        /* 1,85 x */
+  .h3{font-size:19px;line-height:1.3}                                /* 1,45 x */
+  .h4{font-size:15px}
+  .lead{font-size:13px;line-height:1.55}
+  .small{font-size:12.5px;line-height:1.55}                          /* 0,96 x */
+  .xsmall{font-size:11px}
+  .eyebrow{font-size:11px;letter-spacing:.08em}
+
+  .trio .card__title{font-size:22px;line-height:1.2}
+  .trio .card p{font-size:12.5px;line-height:1.55}
+  .card--r25 .card__title{font-size:19px}
+
+  .stat__number{font-size:40px;line-height:1}
+  .stat__label{font-size:12.5px;line-height:1.5}
+
+  .vertical__name{font-size:24px}
+  .vertical__for{font-size:12.5px}
+
+  .phase__card .h3{font-size:19px}
+  .phase__card p,.phase__card li,.phase__note p{font-size:12.5px;line-height:1.55}
+  .fase__sub{font-size:12.5px;line-height:1.55}
+
+  /* campos ficam em 16px de propósito: abaixo disso o Safari do iPhone
+     dá zoom sozinho quando o usuário toca no campo */
+  .field,textarea.field{font-size:16px}
+  .field::placeholder{font-size:12px}
+
+  .footer a,.footer li{font-size:12.5px;line-height:1.5}
+  .footer h4{font-size:11px}
+
+  /* cabeçalho e menus: rótulos pequenos, itens de menu no nível de título */
+  .utility .utility__tel{font-size:11px}
+  .actions .btn{font-size:11px}
+  .subnav__sec,.subnav__toggle{font-size:13px}
+  .subnav__links a{font-size:14px;padding:14px 0 14px 14px}
+  .menumobile__nav a{font-size:17px;padding:16px 0}
+  .menumobile__sec a{font-size:12.5px;padding:11px 0}
+  .menumobile__botoes .btn{font-size:11px}
+}
+
+@media (max-width:420px){
+  .display{font-size:26px}
+  .h2{font-size:22px}
+  .trio .card__title{font-size:20px}
+}
+
+/* ---------- 26. Ajustes finos do mobile ---------- */
+@media (max-width:860px){
+  /* imagens com canto mais discreto que no desktop */
+  .ph,img.foto,.foto--paws,.card--foto,.card--foto img,.card--foto .ph{border-radius:12px}
+  .card--r25 .ph,.card--r25 img.foto{border-radius:9px}
+  .colagem__inner>*{border-radius:9px !important}
+  .ph--circle{border-radius:999px}
+
+  /* blocos mais próximos, mantendo a ordem dos espaços do desktop */
+  .gap-82{margin-top:40px}
+  .gap-84{margin-top:40px}
+  .gap-69{margin-top:34px}
+  .gap-66{margin-top:32px}
+  .gap-61{margin-top:28px}
+  .gap-38{margin-top:22px}
+  .gap-35{margin-top:18px}
+  .gap-25{margin-top:16px}
+  .gap-20{margin-top:12px}
+  .gap-100{margin-top:46px}
+  .gap-104{margin-top:46px}
+  .gap-119{margin-top:52px}
+  .gap-83{margin-top:40px}
+  .gap-40{margin-top:24px}
+  .footer{margin-top:48px;padding-block:44px 32px}
+  .split{gap:22px}
+  .rolagem__barra{margin-top:16px}
+}
+
+/* ---------- 27. Hero e imagens da Sobre nós no mobile ---------- */
+@media (max-width:860px){
+  /* mais respiro no pé do hero, porque a imagem invade essa área */
+  .hero--grad{padding-bottom:104px}
+
+  /* a imagem sobe metade da própria altura: o meio dela fica exatamente
+     na linha onde o degradê termina. 22,69% = metade de 452/996 */
+  .gap-82{margin-top:0}
+  .ph--hero{height:auto;aspect-ratio:996/452;margin-top:-22.69%;position:relative;z-index:1}
+
+  /* primeira e segunda imagem mais próximas */
+  .gap-84{margin-top:18px}
+}
+
+/* ---------- 28. Mesmos padrões do mobile nas demais páginas ----------
+   A escala de letra (seção 25) e os cantos de imagem (seção 26) já valem
+   para o site inteiro. Aqui ficam os respiros internos e as alturas, que
+   estavam presos aos valores do Figma de 1280px em Ações, Serviços e
+   Advogado. Vale só até 860px. */
+@media (max-width:860px){
+
+  /* heros: a altura mínima vinha do frame de 1280 e sobrava espaço vazio.
+     No mobile quem manda é o conteúdo. */
+  /* topo segue os 64px já validados na Sobre nós; só a base muda */
+  .hero{min-height:auto;padding-block:64px 56px}
+  .hero--grad{padding-bottom:104px}      /* mantém a sobreposição da imagem */
+  .hero p{margin-top:18px}
+  .hero--servicos p{margin-top:18px}
+
+  /* respiro interno dos cards, na mesma proporção do trio da Sobre nós */
+  .trio .card{padding:22px}
+  .card--r25{padding:22px}
+  .card--r25 .card__title{margin-bottom:14px}
+  .card--r25 .ph,.card--r25 img.foto{margin-top:18px}
+  .card--doacao{padding:22px}
+  .rolagem__barra--colagem{margin:16px 0 0}
+  .card--doacao .card__title{margin-bottom:14px}
+  .phase__card{padding:22px}
+  .phase__note{padding:18px 22px}
+  .card__title{margin-bottom:12px}
+
+  /* a altura do painel laranja vem de style inline na página Ações */
+  .panel-orange{padding-block:40px 44px !important}
+
+  /* distâncias entre blocos iguais às da Sobre nós */
+  .duo,.split,.split--servicos,.split--paws,.trio-col{gap:18px}
+  .dcol{gap:18px}
+  .fase__grid{gap:14px 20px;margin-top:24px}
+  .fase{padding:40px 0 44px}
+  .fase .h2{margin-bottom:16px}
+  .verticals{margin-top:0}
+  .vertical>summary{padding:11px 0}
+  .vertical__body{padding-bottom:40px}
+  /* os 78px de respiro vem de style inline, dai o !important */
+  .vertical__body .eyebrow{margin-top:26px !important;margin-bottom:10px !important}
+  .formgrid{gap:12px}
+  .formnote{margin-top:20px}
+}
+
+/* ============================================================
+   29. Página Ações no mobile
+   ============================================================ */
+@media (max-width:860px){
+
+  /* ---- 1. os quatro primeiros cards em carrossel, em outra ordem ----
+     ordem pedida: laranja c/ imagem > amarelo s/ imagem >
+     vermelho c/ imagem > laranja s/ imagem                        */
+  .grupo-m{
+    display:flex;flex-direction:row;align-items:stretch;gap:14px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+  }
+  .grupo-m::-webkit-scrollbar{display:none}
+  .grupo-m>*{flex:0 0 88%;min-width:0;scroll-snap-align:start}
+  .grupo-m>:nth-child(1){order:1}
+  .grupo-m>:nth-child(4){order:2}
+  .grupo-m>:nth-child(2){order:3}
+  .grupo-m>:nth-child(3){order:4}
+  /* img.foto tem height:100%: com os cards esticados a foto esticava junto */
+  .grupo-m img.foto,.grupo-m2 img.foto{height:auto}
+  .grupo-m .card,.grupo-m2 .card{display:flex;flex-direction:column}
+  /* a imagem que sangra precisa acompanhar a altura do card */
+  /* a foto da Política Pública é vertical (237x404): na largura cheia do
+     card ela ficaria com mais de 500px de altura */
+  /* no mobile o card deixa de ser dividido em colunas: o texto ocupa toda
+     a largura dentro do respiro e a foto vira uma faixa horizontal */
+  .grupo-m .card--bleed{
+    grid-template-columns:1fr;grid-template-rows:auto auto;
+    padding:22px !important;
+  }
+  .grupo-m .card--bleed>.card__body{padding:0}
+  /* as quebras do título vinham do layout em duas colunas do desktop */
+  .grupo-m .card--bleed .card__title br{display:none}
+  .grupo-m .card--bleed img.foto{
+    height:150px !important;width:100%;
+    object-fit:cover;object-position:center 28%;
+    margin-top:18px;border-radius:9px;
+  }
+
+  /* ---- 2. linha A de Meio Ambiente: vermelho | (amarelo + laranja) ----
+     com altura esticada, o card vermelho fica do tamanho da coluna
+     dupla, e os dois de lá dividem essa altura entre si            */
+  .grupo-m2{
+    display:flex;flex-direction:row;align-items:stretch;gap:14px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+  }
+  .grupo-m2::-webkit-scrollbar{display:none}
+  .grupo-m2>*{flex:0 0 88%;min-width:0;scroll-snap-align:start}
+  .grupo-m2>.dcol{flex:0 0 max(98%, calc(100vw - 14px))}
+  .grupo-m2 .dcol{gap:14px !important}
+  /* flex:1 zerava a base e cortava o texto do card mais alto.
+     Com base automática cada um parte do próprio conteúdo e só divide
+     a sobra, então as duas alturas somadas fecham a do card vermelho. */
+  .grupo-m2 .dcol>*{flex:1 1 auto}
+
+  /* ---- 3. card largo amarelo: rola na horizontal mantendo as 3 colunas ---- */
+  .card--yellow.card--r25.gap-61{padding:22px !important;overflow:hidden}
+  [data-rolagem="acoes3"]{
+    display:grid;grid-template-columns:repeat(3,260px);gap:20px;
+    width:max-content;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    max-width:100%;
+  }
+  [data-rolagem="acoes3"]::-webkit-scrollbar{display:none}
+  [data-rolagem="acoes3"]>*{scroll-snap-align:start}
+
+  /* ---- 4. painel laranja: blocos brancos mais largos ---- */
+  [data-rolagem="confianca"]>*{flex:0 0 93%}
+
+  /* ---- 5. estatísticas: número grande, sem bloco, em vermelho ---- */
+  .stat__number{font-size:64px;line-height:.95;letter-spacing:-.04em}
+  /* a altura mínima vem de style inline na página */
+  .card--red.stat{
+    background:transparent;padding:0;min-height:0 !important;
+    border-radius:0;color:var(--red);gap:6px;
+  }
+  .card--red.stat .stat__label{color:var(--red);font-size:14px;max-width:none}
+  /* o 99,8% fica branco sobre o laranja, só acompanha o tamanho */
+  .panel-orange .stat__number{font-size:64px}
+}
+
+/* ---------- 30. Títulos dentro do bloco chanfrado ----------
+   O corte começa a --chanfro da borda direita e avança na diagonal.
+   Na altura do título a área livre é menor, então a linha quebra antes. */
+@media (max-width:860px){
+  .notch--grande .card__title{max-width:calc(100% - var(--chanfro) + 18px)}
+}

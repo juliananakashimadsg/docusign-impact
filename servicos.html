@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços · Docusign Impact (projeto acadêmico)</title>
+<meta name="description" content="Jornada de formalização de abrigos independentes com a Docusign Impact. Projeto acadêmico conceitual.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== barra utilitária ===== -->
+<div class="utility">
+  <div class="wrap wrap--wide">
+    <a class="utility__tel" href="#" data-proto>Vendas (11) 3330-1000</a>
+    <a href="#" data-proto>Pesquisar</a>
+    <a href="#" data-proto>Suporte</a>
+    <a href="#" data-proto>Acessar documentos</a>
+    <a href="#" data-proto>Efetuar login</a>
+  </div>
+</div>
+
+<!-- ===== navegação principal ===== -->
+<header class="masthead">
+  <div class="wrap wrap--wide">
+    <a class="brand" href="index.html" aria-label="Docusign Impact — início">
+      <img class="brand__logo" src="assets/img/logo-docusign-impact.png"
+           alt="Docusign Impact" width="230" height="34">
+    </a>
+
+    <button class="navtoggle" type="button" aria-expanded="false"
+            aria-controls="menumobile" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="mainnav" aria-label="Navegação Docusign">
+      <a href="#" data-proto>Produtos <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Soluções <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Recursos <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Grande empresa</a>
+      <a href="#" data-proto>Planos e Preços</a>
+    </nav>
+
+    <div class="actions">
+      <a class="link-cta" href="#" data-proto>Fale com vendas</a>
+      <a class="link-cta" href="#" data-proto>Comprar agora</a>
+      <a class="btn btn--red" href="#" data-proto>Teste grátis</a>
+    </div>
+  </div>
+
+  <!-- menu de tela cheia (apenas no mobile) -->
+  <div class="menumobile" id="menumobile" hidden>
+    <div class="menumobile__topo">
+      <button class="menumobile__busca" type="button" data-proto aria-label="Pesquisar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+      <button class="menumobile__fechar" type="button" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2"/>
+          <line x1="20" y1="4" x2="4" y2="20" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="menumobile__nav" aria-label="Navegação Docusign">
+      <a href="#" data-proto>Produtos <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Soluções <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Recursos <span class="caret">&#9662;</span></a>
+      <a href="#" data-proto>Grande empresa</a>
+      <a href="#" data-proto>Planos e Preços</a>
+    </nav>
+
+    <nav class="menumobile__sec" aria-label="Atalhos">
+      <a href="#" data-proto>Suporte</a>
+      <a href="#" data-proto>Acessar documentos</a>
+      <a href="#" data-proto>Efetuar login</a>
+    </nav>
+
+    <div class="menumobile__botoes">
+      <a class="btn btn--ghost btn--lg" href="#" data-proto>Fale com vendas</a>
+      <a class="btn btn--ghost btn--lg" href="#" data-proto>Comprar agora</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== navegação da seção Impact ===== -->
+<nav class="subnav" aria-label="Navegação Docusign Impact">
+  <div class="wrap wrap--wide">
+    <span class="subnav__label">Serviços</span>
+    <span class="subnav__sec">Docusign Impact</span>
+    <button class="subnav__toggle" type="button" aria-expanded="false" aria-controls="subnav-paginas">
+      Serviços <i aria-hidden="true"></i>
+    </button>
+    <div class="subnav__links" id="subnav-paginas">
+      <a href="index.html">Sobre nós</a>
+      <a href="acoes.html">Ações</a>
+      <a href="servicos.html" aria-current="page">Serviços</a>
+    </div>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+  <!-- ===== hero: gradiente, 426px ===== -->
+  <section class="hero hero--servicos">
+    <div class="wrap wrap--servicos">
+      <div class="hero__inner" style="max-width:1002px">
+        <h1 class="display">Menos Burocracia, Mais Transformação</h1>
+        <p class="lead">
+          Muitas organizações independentes enfrentam dificuldades para crescer devido à
+          burocracia de processos como regularização jurídica e captação de recursos.
+          O projeto busca simplificar essas etapas, oferecendo uma experiência mais acessível
+          e humana para ajudar iniciativas sociais a se estruturarem oficialmente e focarem
+          no que realmente importa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== para quem gera impacto ===== -->
+  <section class="wrap wrap--servicos gap-100">
+    <div class="split split--servicos">
+      <div class="stack">
+        <h2 class="h2 t-grad">Para quem<br>gera impacto</h2>
+        <p class="small">
+          Conheça organizações que transformam realidades todos os dias por meio de
+          iniciativas sociais, acolhimento e apoio a diferentes causas.
+        </p>
+        <p class="small">
+          Se você faz parte de uma dessas instituições, descubra como a Docusign Impact
+          pode ajudar a reduzir a burocracia e simplificar processos, para que sua equipe
+          possa dedicar mais tempo ao que realmente importa: ampliar seu impacto e
+          fortalecer sua missão.
+        </p>
+      </div>
+      <div class="card--foto">
+        <div class="troca" data-troca aria-label="Representantes de instituições parceiras">
+          <img class="is-on" src="assets/img/servicos-pessoa-1.png" width="528" height="500"
+               alt="Representante de instituição parceira: homem de boné e avental sorrindo">
+          <img src="assets/img/servicos-pessoa-2.png" width="528" height="500"
+               alt="Representante de instituição parceira: mulher de chapéu de palha sorrindo ao ar livre">
+          <img src="assets/img/servicos-pessoa-3.png" width="528" height="500"
+               alt="Representante de instituição parceira: mulher indígena com colar tradicional">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== verticais ===== -->
+  <section class="wrap wrap--lista gap-100">
+    <h2 class="sr-only">Verticais atendidas</h2>
+    <div class="verticals">
+
+      <details class="vertical" open>
+        <summary>
+          <img class="vertical__logo" src="assets/img/icone-paws.png" width="183" height="145"
+                alt="Ícone PAWS: cabeça de cachorro em vermelho, amarelo e vinho">
+          <span class="vertical__name">PAWS</span>
+          <span class="vertical__for">Para Abrigos Independentes</span>
+          <span class="vertical__chev" aria-hidden="true"></span>
+        </summary>
+
+          <div class="vertical__body">
+
+            <div class="split split--paws">
+              <img class="foto--paws" src="assets/img/paws-gato.png" width="327" height="335"
+                   alt="Gato cinza resgatado, olhando para a câmera">
+              <div class="stack">
+                <p class="small">
+                  Os abrigos independentes têm um papel fundamental no resgate e cuidado de animais,
+                  mas muitos enfrentam dificuldades para crescer e manter suas atividades por atuarem
+                  de forma informal. Tornar-se uma ONG exige cumprir etapas legais, burocráticas e
+                  financeiras, como a elaboração do estatuto, a organização da documentação e os
+                  registros necessários para a formalização.
+                </p>
+                <p class="small">
+                  Apesar dos desafios, a formalização traz benefícios importantes. Além de aumentar
+                  a credibilidade da instituição, ela facilita a captação de recursos, amplia as
+                  oportunidades de parceria e possibilita o acesso a editais e programas de apoio.
+                  Com uma estrutura mais sólida, os abrigos podem garantir maior sustentabilidade
+                  para suas ações e ampliar seu impacto na proteção animal.
+                </p>
+              </div>
+            </div>
+
+            <p class="eyebrow t-red" style="margin-top:78px;margin-bottom:16px">Conheça nossos abrigos parceiros</p>
+
+            <div class="card card--red card--doacao">
+              <h3 class="h2">Seu Apoio<br>Mais Impacto</h3>
+              <p class="small" style="max-width:280px">
+                Apoie nossa jornada de formalização. Conheça nossas histórias e faça uma doação.
+              </p>
+              <div class="colagem" data-rolagem="colagem" tabindex="0" role="group" aria-label="Fotos dos abrigos parceiros (role para o lado)">
+                <div class="colagem__inner">
+                  <img src="assets/img/paws-colagem-1.png" style="left:0;top:76px;width:239px;height:299px;border-radius:16px" alt="Gato em um abrigo, olhando pela tela de proteção">
+                  <img src="assets/img/paws-colagem-4.png" style="left:359px;top:0;width:358px;height:238px;border-radius:17px" alt="Voluntária segurando um cachorro resgatado no colo">
+                  <img src="assets/img/paws-colagem-3.png" style="left:789px;top:44px;width:334px;height:222px;border-radius:14px" alt="Vários gatos reunidos no pátio de um abrigo">
+                  <img src="assets/img/paws-colagem-5.png" style="left:274px;top:278px;width:264px;height:264px;border-radius:10px" alt="Cachorro atrás de um alambrado, apoiado nas patas dianteiras">
+                  <img src="assets/img/paws-colagem-6.png" style="left:602px;top:347px;width:274px;height:183px;border-radius:10px" alt="Voluntária agachada ao lado dos canis, com um filhote no colo">
+                  <img src="assets/img/paws-colagem-2.png" style="left:940px;top:311px;width:290px;height:193px;border-radius:10px" alt="Gato branco e preto observando de dentro do canil">
+                </div>
+              </div>
+              <div class="rolagem__barra rolagem__barra--sempre rolagem__barra--clara rolagem__barra--colagem" data-barra="colagem" aria-hidden="true">
+                <div class="rolagem__trilho"><span></span></div>
+                <div class="rolagem__setas">
+                  <button class="ant" type="button" aria-label="Foto anterior"><i></i></button>
+                  <button class="prox" type="button" aria-label="Pr&oacute;xima foto"><i></i></button>
+                </div>
+              </div>
+            </div>
+
+            <p class="eyebrow t-orange" style="margin-top:77px;margin-bottom:16px">Sua jornada de formalização com a Docusign Impact</p>
+
+            <div class="fullbleed">
+
+      <div class="carousel" tabindex="0" aria-roledescription="carrossel" aria-label="Fases da formalização">
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Fase anterior"><i></i></button>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Próxima fase"><i></i></button>
+        <div class="carousel__viewport">
+          <div class="carousel__track">
+            <section class="carousel__slide carousel__slide--orange" aria-label="Fase 1: Planejamento e Estruturação Humana">
+              <div class="fase">
+                <div class="fase__wrap">
+                  <h3 class="h2">Fase 1: Planejamento e<br>Estruturação Humana</h3>
+                  <p class="small fase__sub">Antes de mexer com papéis e cartórios, você precisa organizar as pessoas que vão fazer parte da instituição. Legalmente, não é possível abrir uma associação sozinho.</p>
+                  <div class="fase__grid" data-rolagem="fase1" tabindex="0" role="group" aria-label="Blocos da fase (role para o lado)">
+                    <article class="phase__card notch">
+                      <h4 class="h3">Definição do<br>Corpo Diretivo</h4>
+                      <p class="small">Você precisará de um grupo de pessoas de confiança para assumir os cargos de governança. A estrutura mínima recomendada para evitar travar as decisões costuma ser:</p><ul><li><strong>Diretoria Executiva:</strong> Presidente, Secretário e Tesoureiro (responsável pelas finanças).</li><li><strong>Conselho Fiscal:</strong> geralmente composto por 3 membros efetivos e suplentes (responsáveis por fiscalizar e aprovar as contas da diretoria).</li></ul>
+                    </article>
+                    <article class="phase__card notch">
+                      <h4 class="h3">Elaboração da<br>Minuta do<br>Estatuto Social</h4>
+                      <p class="small">O Estatuto Social é a &ldquo;Constituição&rdquo; da sua ONG. Ele dita todas as regras de funcionamento (exigidas pelo Artigo 54 do Código Civil), ele deve obrigatoriamente conter:</p><ul><li>Identificação, membros (associados), direitos e deveres, finanças, governança, mudança e fechamento.</li><li>Baixe e preencha o modelo de Estatuto a seguir:</li></ul><p style="margin-top:18px"><a class="btn btn--orange" href="#" data-proto>Download</a></p>
+                    </article>
+                    <div class="phase__note" style="grid-column:1"><p style="margin:0">Os membros da diretoria e do conselho não podem ser remunerados pelas funções de direção se a ONG quiser usufruir de isenções fiscais no futuro.</p></div>
+                    <div class="phase__note" style="grid-column:2"><p>Use o Docusign IAM para verificar se todas as informações do seu documento estão certas!</p><p style="margin:0"><a class="btn btn--orange" href="#" data-proto>Upload</a></p></div>
+                  </div>
+                  <div class="rolagem__barra rolagem__barra--clara" data-barra="fase1" aria-hidden="true">
+                    <div class="rolagem__trilho"><span></span></div>
+                    <div class="rolagem__setas">
+                      <button class="ant" type="button" aria-label="Bloco anterior"><i></i></button>
+                      <button class="prox" type="button" aria-label="Pr&oacute;ximo bloco"><i></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="carousel__slide carousel__slide--yellow" aria-label="Fase 2: A Fundação Oficial (Assembleia Geral)">
+              <div class="fase">
+                <div class="fase__wrap">
+                  <h3 class="h2">Fase 2: A<br>Fundação Oficial<br>(Assembleia Geral)</h3>
+                  <p class="small fase__sub">Com o rascunho do estatuto pronto e as pessoas definidas, é hora de oficializar a criação.</p>
+                  <div class="fase__grid" data-rolagem="fase2" tabindex="0" role="group" aria-label="Blocos da fase (role para o lado)">
+                    <article class="phase__card notch">
+                      <h4 class="h3">Realização da<br>Assembleia Geral<br>de Fundação</h4>
+                      <p class="small">É uma reunião formal com todos os fundadores e interessados. Nesta reunião, acontecem três coisas fundamentais:</p><ul><li>Aprovação do texto final do Estatuto Social.</li><li>Eleição e posse da primeira Diretoria e do Conselho Fiscal.</li><li>Assinatura da Ata de Fundação por todos os presentes.</li></ul>
+                    </article>
+                    <article class="phase__card notch">
+                      <h4 class="h3">Coleta de<br>Assinaturas e Visto<br>do Advogado</h4>
+                      <ul><li><strong>Lista de Presença:</strong> deve conter nome completo, RG, CPF, estado civil, profissão, residência e assinatura de todos os fundadores.</li><li><strong>Obrigatória:</strong> o Estatuto Social precisa ser revisado e receber a assinatura e o número de inscrição na OAB de um advogado. Sem isso, nenhum cartório aceita o registro.</li></ul>
+                    </article>
+                    <div class="phase__note" style="grid-column:2"><p>Acesse o botão abaixo e siga as orientações para consultar um advogado parceiro:</p><p style="margin:0"><a class="btn btn--yellow" href="advogado.html">Consultar</a></p></div>
+                  </div>
+                  <div class="rolagem__barra" data-barra="fase2" aria-hidden="true">
+                    <div class="rolagem__trilho"><span></span></div>
+                    <div class="rolagem__setas">
+                      <button class="ant" type="button" aria-label="Bloco anterior"><i></i></button>
+                      <button class="prox" type="button" aria-label="Pr&oacute;ximo bloco"><i></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="carousel__slide carousel__slide--red" aria-label="Fase 3: Registro Legal e CNPJ">
+              <div class="fase">
+                <div class="fase__wrap">
+                  <h3 class="h2">Fase 3: Registro<br>Legal e CNPJ</h3>
+                  <p class="small fase__sub">Esta é a fase onde o abrigo ganha &ldquo;personalidade jurídica&rdquo; e passa a existir perante o Estado.</p>
+                  <div class="fase__grid" data-rolagem="fase3" tabindex="0" role="group" aria-label="Blocos da fase (role para o lado)">
+                    <article class="phase__card notch">
+                      <h4 class="h3">Registro no<br>Cartório de<br>Pessoas Jurídicas<br>(RCPJ)</h4>
+                      <p class="small">Você deve levar ao Cartório de Registro Civil de Pessoas Jurídicas da comarca da sede do abrigo os seguintes documentos:</p><ul><li>Requerimento de registro assinado pelo presidente eleito.</li><li>Duas vias da Ata de Fundação e Eleição (digitadas e assinadas).</li><li>Duas vias do Estatuto Social (assinadas pelo presidente e pelo advogado).</li><li>Relação dos membros da diretoria com a qualificação completa de cada um.</li><li>Pagamento das taxas cartoriais (os valores variam por estado/cidade).</li></ul>
+                    </article>
+                    <article class="phase__card notch">
+                      <h4 class="h3">Inscrição na<br>Receita Federal<br>(Emissão do CNPJ)</h4>
+                      <p class="small">Com os documentos registrados pelo cartório em mãos:</p><ul><li>Acesse o portal Redesim da Receita Federal.</li><li>Preencha o Documento Básico de Entrada (DBE) solicitando a inscrição de primeiro CNPJ.</li><li>Insira o código CNAE (Classificação Nacional de Atividades Econômicas) adequado ao abrigo (ex.: 9430-8/00 — Atividades de associações de defesa de direitos sociais ou correlatos à proteção animal/assistência social).</li><li>Após a análise e aprovação da Receita, o seu CNPJ será emitido.</li></ul>
+                    </article>
+                  </div>
+                  <div class="rolagem__barra rolagem__barra--clara" data-barra="fase3" aria-hidden="true">
+                    <div class="rolagem__trilho"><span></span></div>
+                    <div class="rolagem__setas">
+                      <button class="ant" type="button" aria-label="Bloco anterior"><i></i></button>
+                      <button class="prox" type="button" aria-label="Pr&oacute;ximo bloco"><i></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="carousel__slide carousel__slide--orange" aria-label="Fase 4: Regularização e Funcionamento">
+              <div class="fase">
+                <div class="fase__wrap">
+                  <h3 class="h2">Fase 4: Regularização<br>e Funcionamento</h3>
+                  <p class="small fase__sub">Ter o CNPJ não significa que as portas podem abrir automaticamente. Abrigos lidam com vidas (sejam pessoas ou animais) e precisam de vistorias locais.</p>
+                  <div class="fase__grid" data-rolagem="fase4" tabindex="0" role="group" aria-label="Blocos da fase (role para o lado)">
+                    <article class="phase__card notch">
+                      <h4 class="h3">Inscrição<br>Municipal e Alvará</h4>
+                      <ul><li>Vá à Prefeitura da sua cidade para fazer a inscrição municipal da ONG.</li><li>Solicite o Alvará de Funcionamento. Dependendo do tamanho e do foco do abrigo, será necessária a vistoria e emissão de laudos do Corpo de Bombeiros e da Vigilância Sanitária.</li></ul>
+                    </article>
+                    <article class="phase__card notch">
+                      <h4 class="h3">Abertura da<br>Conta Bancária<br>Institucional</h4>
+                      <p class="small">Nunca misture o dinheiro do abrigo com o dinheiro pessoal dos fundadores. Vá a um banco (físico ou digital que ofereça contas PJ para o terceiro setor) e abra uma conta exclusivamente no nome e CNPJ da ONG para receber doações, pagar contas e movimentar recursos de forma transparente.</p>
+                    </article>
+                  </div>
+                  <div class="rolagem__barra rolagem__barra--clara" data-barra="fase4" aria-hidden="true">
+                    <div class="rolagem__trilho"><span></span></div>
+                    <div class="rolagem__setas">
+                      <button class="ant" type="button" aria-label="Bloco anterior"><i></i></button>
+                      <button class="prox" type="button" aria-label="Pr&oacute;ximo bloco"><i></i></button>
+                    </div>
+                  </div>
+                  <div style="margin-top:58px;max-width:1010px">
+                    <h3 class="h2" style="margin-bottom:22px">Fase 5: Manutenção<br>e Pós-Abertura</h3>
+                    <p class="small">
+                      Mesmo sem fins lucrativos, a ONG exige o suporte de um contador (seja contratado
+                      ou voluntário) e um certificado digital (e-CNPJ) para enviar declarações
+                      obrigatórias à Receita Federal. Sem o contador para entregar esses relatórios
+                      mensais, a instituição recebe multas pesadas e o CNPJ fica bloqueado, mesmo que
+                      o abrigo não tenha movimentado nenhum centavo.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="carousel__dots" role="tablist" aria-label="Selecionar fase"></div>
+      </div>
+
+            </div>
+          </div>
+
+      </details>
+
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-pride.png" width="183" height="145" alt="Ícone PRIDE: coração em vermelho, amarelo e vinho">
+            <span class="vertical__name">PRIDE</span>
+            <span class="vertical__for">Para Instituições de Suporte LGBTQIA+</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-roots.png" width="183" height="145" alt="Ícone ROOTS: dois rostos sorridentes sobrepostos">
+            <span class="vertical__name">ROOTS</span>
+            <span class="vertical__for">Para Instituições que Acolhem Minorias</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-eco.png" width="183" height="145" alt="Ícone ECO: broto estilizado em vermelho e amarelo">
+            <span class="vertical__name">ECO</span>
+            <span class="vertical__for">Para Iniciativas Ecológicas</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-her.png" width="183" height="145" alt="Ícone HER: rosto sorridente com círculos vermelhos">
+            <span class="vertical__name">HER</span>
+            <span class="vertical__for">Para Instituições de Apoio a Mulheres</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-relief.png" width="183" height="145" alt="Ícone RELIEF: casa estilizada em amarelo, vinho e vermelho">
+            <span class="vertical__name">RELIEF</span>
+            <span class="vertical__for">Para Instituições de Assistência Social</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+        <details class="vertical">
+          <summary>
+            <img class="vertical__logo" src="assets/img/icone-edu.png" width="183" height="145" alt="Ícone EDU: livro aberto em vermelho e amarelo">
+            <span class="vertical__name">EDU</span>
+            <span class="vertical__for">Para Instituições Educacionais</span>
+            <span class="vertical__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="vertical__body">
+            <p class="small"><em>Conteúdo desta vertical ainda não desenvolvido no escopo do projeto.
+            O case construído em detalhe foi o PAWS, para abrigos independentes.</em></p>
+          </div>
+        </details>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== rodapé ===== -->
+<footer class="footer">
+  <div class="wrap wrap--footer">
+    <div class="footer__cols">
+
+      <div>
+        <div class="footer__group">
+          <h4>Produtos</h4>
+          <ul>
+            <li><a href="#" data-proto>eSignature</a></li>
+            <li><a href="#" data-proto>Gestão do ciclo de vida de contratos</a></li>
+            <li><a href="#" data-proto>Geração de documentos</a></li>
+            <li><a href="#" data-proto>Todos os produtos</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h4>Casos de uso</h4>
+          <ul>
+            <li><a href="#" data-proto>Vendas</a></li>
+            <li><a href="#" data-proto>Recursos humanos</a></li>
+            <li><a href="#" data-proto>Compras</a></li>
+            <li><a href="#" data-proto>Jurídico</a></li>
+            <li><a href="#" data-proto>TI</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__group">
+          <h4>Planos e preços</h4>
+          <ul>
+            <li><a href="#" data-proto>Planos e eSignature</a></li>
+            <li><a href="#" data-proto>Planos da API</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h4>Indústrias</h4>
+          <ul>
+            <li><a href="#" data-proto>Serviços financeiros</a></li>
+            <li><a href="#" data-proto>Imobiliários</a></li>
+            <li><a href="#" data-proto>Serviços de saúde</a></li>
+            <li><a href="#" data-proto>Varejo</a></li>
+            <li><a href="#" data-proto>Todas as indústrias</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h4>Tamanho do negócio</h4>
+          <ul>
+            <li><a href="#" data-proto>Grandes empresas</a></li>
+            <li><a href="#" data-proto>Pequenas e médias empresas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__group">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="#" data-proto>Obter suporte</a></li>
+            <li><a href="#" data-proto>Sucesso do cliente</a></li>
+            <li><a href="#" data-proto>Docusign University</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h4>Desenvolvedores</h4>
+          <ul>
+            <li><a href="#" data-proto>Central do desenvolvedor</a></li>
+            <li><a href="#" data-proto>Visão geral da API</a></li>
+            <li><a href="#" data-proto>Conta gratuita do desenvolvedor</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h4>Parceiros</h4>
+          <ul>
+            <li><a href="#" data-proto>Visão geral dos parceiros</a></li>
+            <li><a href="#" data-proto>Login dos parceiros</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__group">
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="#" data-proto>Materiais gratuitos</a></li>
+            <li><a href="#" data-proto>Recursos de assinatura eletrônica</a></li>
+            <li><a href="#" data-proto>Modelos</a></li>
+            <li><a href="#" data-proto>Blog</a></li>
+            <li><a href="#" data-proto>Webinars</a></li>
+            <li><a href="#" data-proto>Casos de clientes</a></li>
+            <li><a href="#" data-proto>Guia de legalidade</a></li>
+            <li><a href="#" data-proto>Central de confiança</a></li>
+            <li><a href="#" data-proto>Gerador de assinatura online</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__group">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#" data-proto>Sobre nós</a></li>
+            <li><a href="#" data-proto>Liderança</a></li>
+            <li><a href="#" data-proto>Carreiras</a></li>
+            <li><a href="#" data-proto>Desenvolvimento de talentos e carreira</a></li>
+            <li><a href="#" data-proto>Relações com o investidor</a></li>
+            <li><a href="#" data-proto>Imprensa</a></li>
+            <li><a href="index.html">Docusign Impact</a></li>
+            <li><a href="#" data-proto>Entre em contato conosco</a></li>
+            <li><a href="#" data-proto>Acessibilidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer__base">
+      <p class="xsmall"><strong>Projeto acadêmico conceitual (ESPM).</strong> Peça fictícia, sem vínculo,
+        patrocínio ou aprovação da Docusign. Nenhuma função desta página envia ou armazena dados reais.</p>
+      <p class="xsmall">Marcas citadas pertencem aos seus respectivos titulares.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
